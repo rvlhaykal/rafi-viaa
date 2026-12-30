@@ -1,0 +1,10 @@
+PANDUAN SINGKAT
+1. Extract ZIP, buka folder "undangan" di VS Code.
+2. Ubah data di CONFIG (bagian bawah index.html). Nama mempelai, orang tua, jam acara,
+   <title>, dan tag og: diubah langsung di HTML.
+3. Ganti foto dan musik contoh dengan nama file yang sama.
+4. Ucapan: buat Google Sheets > Ekstensi > Apps Script, tempel apps-script.gs,
+   Deploy > New deployment > Web app (Execute as: Me, Who has access: Anyone),
+   lalu salin URL /exec ke apiUrl di CONFIG.
+5. Hosting: seret folder "undangan" ke app.netlify.com/drop, atau pakai GitHub Pages.
+6. Finishing: kompres foto, tambahkan og:image, tes di HP, hapus data uji.

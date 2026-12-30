@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undangan Pernikahan Rafi &amp; Via</title>
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rafi-via.netlify.app/">
+<meta property="og:title" content="Undangan Pernikahan Rafi & Via">
+<meta property="og:description" content="Sabtu, 09 Januari 2027">
+<meta property="og:image" content="https://rafi-via.netlify.app/preview.jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://rafi-via.netlify.app/preview.jpeg">
+<link href="https://fonts.googleapis.com/css2?family=Parisienne&family=Marcellus&family=Mulish:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--hijau:#173f38;--kabut:#edf2ee;--emas:#b8923f;--teks:#22302d;--putih:#fff}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font:16px/1.7 Mulish,sans-serif;color:var(--teks);background:#0f2b26;text-align:center}
+body.terkunci{overflow:hidden}
+main{max-width:480px;margin:auto;background:var(--kabut)}
+section{padding:64px 28px}
+.gelap{background:var(--hijau);color:var(--kabut)}
+h1,.nama{font-family:Parisienne,cursive;font-weight:400;font-size:3.2rem;line-height:1.2}
+h2{font:400 1.7rem Marcellus,serif;margin-bottom:24px}
+/* bingkai lengkung: ciri utama desain */
+.lengkung{border:1px solid var(--emas);outline:1px solid var(--emas);outline-offset:6px;border-radius:200px 200px 12px 12px;padding:64px 20px 36px}
+#sampul{position:fixed;inset:0;z-index:5;max-width:480px;margin:auto;display:grid;align-content:center;padding:36px;transition:transform .9s}
+#sampul.buka{transform:translateY(-100%);visibility:hidden;transition:transform .9s,visibility 0s .9s}
+button,.tombol{display:inline-block;margin-top:20px;padding:11px 24px;border:0;border-radius:40px;background:var(--emas);color:#10231f;font:700 .95rem Mulish,sans-serif;text-decoration:none;cursor:pointer}
+:focus-visible{outline:3px solid var(--emas);outline-offset:3px}
+.foto{width:170px;height:220px;object-fit:cover;border-radius:100px 100px 8px 8px;background:#c9d8d0;margin-bottom:8px}
+.hitung{display:flex;justify-content:center;gap:10px}
+.hitung div{width:72px;padding:12px 0;border:1px solid var(--emas);border-radius:40px 40px 6px 6px}
+.hitung b{display:block;font:1.6rem Marcellus,serif}
+.kotak{background:var(--putih);color:var(--teks);border-radius:12px;padding:24px;margin-top:20px}
+.galeri{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.galeri img{width:100%;aspect-ratio:3/4;object-fit:cover;background:#c9d8d0}
+input,select,textarea{width:100%;margin-top:10px;padding:12px;border:1px solid #bccac4;border-radius:8px;font:inherit}
+#daftar{max-height:320px;overflow:auto;text-align:left}
+#daftar p{border-bottom:1px solid #dde5e1;padding:10px 0;overflow-wrap:anywhere}
+#musikBtn{position:fixed;right:16px;bottom:16px;z-index:4}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body class="terkunci">
+
+<div id="sampul" class="gelap">
+  <div class="lengkung">
+    <p>Undangan Pernikahan</p>
+    <h1 data-isi="pasangan"></h1>
+    <p data-isi="tanggalTeks"></p>
+    <p style="margin-top:28px">Kepada Yth.<br><b>Bapak/Ibu/Saudara/i</b></p>
+    <button id="bukaBtn">Buka undangan</button>
+  </div>
+</div>
+
+<main>
+  <section class="gelap">
+    <div class="lengkung">
+      <p>Kami akan menikah</p>
+      <h1 data-isi="pasangan"></h1>
+      <p data-isi="tanggalTeks"></p>
+    </div>
+  </section>
+
+  <section>
+    <p>Dengan memohon rahmat dan ridho Allah SWT, kami mengundang Anda untuk hadir di pernikahan kami.</p>
+    <br>
+
+    <img class="foto" src="wanita.jpeg" alt="Foto mempelai wanita">
+    <p class="nama">Selvia Diah Wulandari</p>
+    <p>Putri dari Alm Bapak Ervan Kusbianto &amp; Ibu Tati Sutiara</p>
+    <br>
+    <img class="foto" src="pria.jpeg" alt="Foto mempelai pria">
+    <p class="nama">M.Rafi Gunawan</p>
+    <p>Putra dari Bapak Asep Gunawan &amp; Ibu Kurniawati</p>
+  </section>
+
+  <section class="gelap">
+    <h2>Menuju hari bahagia</h2>
+    <div class="hitung" id="hitung"></div>
+    <div class="kotak"><h2>Akad nikah</h2><p data-isi="tanggalTeks"></p><p>08.00 – 10.00 WIB</p></div>
+    <div class="kotak"><h2>Resepsi</h2><p data-isi="tanggalTeks"></p><p>11.00 WIB – Selesai</p></div>
+    <div class="kotak">
+      <p data-isi="lokasi"></p>
+      <a class="tombol" id="peta" target="_blank" rel="noopener">Buka peta</a>
+      <a class="tombol" id="kalender" target="_blank" rel="noopener">Simpan tanggal</a>
+    </div>
+  </section>
+
+  <section>
+    <h2>Awal Kisah</h2>
+    <p>Pada awalnya, kami adalah dua orang asing yang berjalan di jalannya masing-masing. Tak saling kenal, tak saling sapa.</p>
+    <p>Hingga semesta dengan caranya yang indah, mempertemukan kami di satu titik yang sama.</p>
+
+    <h2>Tumbuh Bersama</h2>
+    <p>Percakapan sederhana menjadi tawa yang panjang. Tawa yang panjang menjadi nyaman yang menetap. Dan nyaman itu pelan-pelan berubah menjadi cinta yang tak kami rencanakan.</p>
+    <p>Kami belajar bahwa cinta bukan tentang seberapa cepat ia datang, tapi tentang seberapa yakin ia tinggal.</p>
+
+    <h2>Janji Setia</h2>
+    <p>Dan kini, setelah melalui waktu, doa, dan restu, kami yakin bahwa pertemuan ini bukan kebetulan. Ini adalah jawaban dari doa-doa yang kami langitkan diam-diam.</p>
+    <p>Dengan memohon ridho Allah SWT, kami memutuskan untuk menyempurnakan separuh agama, dan melangkah bersama dalam satu tujuan: ibadah terpanjang.</p>
+  </section>
+
+  <section>
+    <h2>Galeri</h2>
+    <div class="galeri">
+      <img src="galeri1.jpeg" alt="Galeri 1" loading="lazy"><img src="galeri2.jpeg" alt="Galeri 2" loading="lazy">
+      <img src="galeri3.jpeg" alt="Galeri 3" loading="lazy"><img src="galeri4.jpeg" alt="Galeri 4" loading="lazy">
+    </div>
+  </section>
+
+  <section class="gelap">
+    <h2>Amplop digital</h2>
+    <p>Doa restu Anda sudah sangat berarti. Jika ingin memberi tanda kasih:</p>
+    <div class="kotak">
+      <p data-isi="bank"></p>
+      <p><b data-isi="rekening"></b></p>
+      <p>a.n. <span data-isi="pemilik"></span></p>
+      <button id="salin">Salin nomor BNI</button>
+    </div>
+    <div class="kotak">
+      <p>DANA</p>
+      <p><b data-isi="rekeningDana"></b></p>
+      <p>a.n. <span data-isi="pemilikDana"></span></p>
+      <button id="salinDana">Salin nomor DANA</button>
+    </div>
+  </section>
+
+  <section>
+    <h2>Konfirmasi dan ucapan</h2>
+    <form id="form">
+      <input name="nama" placeholder="Nama Anda" maxlength="60" required>
+      <select name="hadir" required>
+        <option value="">Apakah Anda akan hadir?</option>
+        <option>Hadir</option><option>Tidak hadir</option><option>Masih ragu</option>
+      </select>
+      <textarea name="ucapan" rows="3" placeholder="Ucapan dan doa" maxlength="300" required></textarea>
+      <button>Kirim ucapan</button>
+      <p id="status" role="status"></p>
+    </form>
+    <div id="daftar"></div>
+  </section>
+
+  <section class="gelap">
+    <p>Terima kasih atas doa dan kehadiran Anda.</p>
+    <p class="nama" data-isi="pasangan"></p>
+  </section>
+</main>
+
+<audio id="musik" src="musik.mp3" loop></audio>
+<button id="musikBtn" hidden>Jeda musik</button>
+
+<script>
+// ===== UBAH DATA DI SINI =====
+const CONFIG = {
+  pasangan: "Rafi & Via",
+  tanggalTeks: "Sabtu, 09 Januari 2027",
+  mulai: "2027-01-09T08:00:00+07:00",
+  selesai: "2027-01-09T14:00:00+07:00",
+  lokasi: "Cireng Isi, KP Sukamaju RT/RW 004/002, Desa Warnajati, Kec. Cibadak, Kabupaten Sukabumi, Jawa Barat 43351",
+  bank: "Bank BNI",
+  rekening: "2016188876",
+  pemilik: "M.Rafi Gunawan",
+  rekeningDana: "083829290413",
+  pemilikDana: "Selvia Diah Wulandari",
+  apiUrl: "https://script.google.com/macros/s/AKfycbyxrEwymTdx7_UrEahe0bpzSO2O_pZ9gUvVdWtPAPbQoNos9YeEgT3gbawiiVBA8eY1/exec"
+};
+
+const $ = s => document.querySelector(s);
+document.querySelectorAll("[data-isi]").forEach(el => el.textContent = CONFIG[el.dataset.isi]);
+
+// Sampul dan musik
+const musik = $("#musik"), musikBtn = $("#musikBtn");
+const labelMusik = () => musikBtn.textContent = musik.paused ? "Putar musik" : "Jeda musik";
+$("#bukaBtn").onclick = () => {
+  $("#sampul").classList.add("buka");
+  document.body.classList.remove("terkunci");
+  musikBtn.hidden = false;
+  musik.play().catch(() => {}).finally(labelMusik);
+};
+musikBtn.onclick = () => {
+  if (musik.paused) musik.play().then(labelMusik).catch(() => {});
+  else { musik.pause(); labelMusik(); }
+};
+
+// Hitung mundur
+function hitung() {
+  let s = Math.max(0, Math.floor((new Date(CONFIG.mulai) - Date.now()) / 1000));
+  const data = [["Hari", s / 86400], ["Jam", s / 3600 % 24], ["Menit", s / 60 % 60], ["Detik", s % 60]];
+  $("#hitung").innerHTML = data.map(([l, v]) => `<div><b>${Math.floor(v)}</b>${l}</div>`).join("");
+}
+hitung(); setInterval(hitung, 1000);
+
+// Peta dan kalender
+const utc = t => new Date(t).toISOString().replace(/[-:]|\.\d{3}/g, "");
+$("#peta").href = "https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent(CONFIG.lokasi);
+$("#kalender").href = "https://calendar.google.com/calendar/render?action=TEMPLATE&text=" +
+  encodeURIComponent("Pernikahan " + CONFIG.pasangan) +
+  "&dates=" + utc(CONFIG.mulai) + "/" + utc(CONFIG.selesai) +
+  "&location=" + encodeURIComponent(CONFIG.lokasi);
+
+$("#salin").onclick = async e => {
+  try { await navigator.clipboard.writeText(CONFIG.rekening); e.target.textContent = "Nomor tersalin"; }
+  catch { e.target.textContent = "Salin manual nomor di atas"; }
+};
+$("#salinDana").onclick = async e => {
+  try { await navigator.clipboard.writeText(CONFIG.rekeningDana); e.target.textContent = "Nomor tersalin"; }
+  catch { e.target.textContent = "Salin manual nomor di atas"; }
+};
+
+// Ucapan (disimpan di Google Sheets)
+function tambah(u) {
+  const p = document.createElement("p"), b = document.createElement("b");
+  b.textContent = `${u.nama} (${u.hadir})`;
+  p.append(b, document.createElement("br"), u.ucapan); // aman dari injeksi HTML
+  $("#daftar").prepend(p);
+}
+if (CONFIG.apiUrl) {
+  fetch(CONFIG.apiUrl).then(r => r.json()).then(list => list.forEach(tambah))
+    .catch(() => $("#status").textContent = "Ucapan belum bisa dimuat. Muat ulang halaman.");
+}
+$("#form").onsubmit = async e => {
+  e.preventDefault();
+  const form = e.target, tombol = form.querySelector("button");
+  const data = Object.fromEntries(new FormData(form));
+  tombol.disabled = true;
+  $("#status").textContent = "Mengirim...";
+  try {
+    if (CONFIG.apiUrl) {
+      const r = await fetch(CONFIG.apiUrl, { method: "POST", body: new URLSearchParams(data) });
+      if (!(await r.json()).ok) throw new Error();
+      $("#status").textContent = "Ucapan terkirim. Terima kasih!";
+    } else {
+      $("#status").textContent = "Mode coba: ucapan belum disimpan.";
+    }
+    tambah(data);
+    form.reset();
+  } catch {
+    $("#status").textContent = "Gagal mengirim. Periksa internet lalu coba lagi.";
+  }
+  tombol.disabled = false;
+};
+</script>
+</body>
+</html>
